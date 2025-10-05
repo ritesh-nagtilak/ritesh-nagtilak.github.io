@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ritesh Nagtilak Portfolio</title>
+  <meta name="description" content="Hello, This is my Narrative-driven one-page portfolio" />
+
+  <!-- GSAP + ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root{
+      --bg:#0f1724; --panel:#0b1220; --accent:#5eead4; --muted:#94a3b8; --glass: rgba(255,255,255,0.04);
+      --max-width:1100px; --radius:16px; --gap:24px;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#07101b 0%, #071827 60%);color:#e6eef6;-webkit-font-smoothing:antialiased}
+    .container{max-width:var(--max-width);margin:40px auto;padding:28px;display:grid;grid-template-columns:1fr;gap:var(--gap)}
+
+    /* HERO */
+    header.hero{display:grid;grid-template-columns: 1fr 360px;gap:28px;align-items:center}
+    .intro{padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:var(--radius);backdrop-filter: blur(6px);box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .intro h1{font-size:2.1rem;margin:0 0 8px}
+    .intro p.lead{color:var(--muted);margin:0 0 16px}
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .btn{background:linear-gradient(90deg,var(--accent),#60a5fa);color:#042028;padding:10px 14px;border-radius:12px;font-weight:600;border:none;cursor:pointer}
+    .secondary{background:transparent;color:var(--accent);border:1px solid rgba(94,234,212,0.08);padding:10px 12px;border-radius:12px}
+
+    .card{background:var(--panel);padding:20px;border-radius:14px}
+    .avatar{display:flex;align-items:center;gap:14px}
+    .avatar .image{width:96px;height:96px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#0ea5a0,#0369a1);font-weight:700;font-size:1.6rem}
+    .meta small{display:block;color:var(--muted)}
+
+    /* LAYOUT SECTIONS */
+    main{display:grid;gap:24px;grid-template-columns:1fr 360px}
+    section{padding:22px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)}
+
+    /* Timeline */
+    .timeline{position:relative;padding-left:26px}
+    .timeline::before{content:'';position:absolute;left:12px;top:12px;height:calc(100% - 24px);width:3px;background:linear-gradient(180deg,var(--accent),#60a5fa);border-radius:4px}
+    .tl-item{position:relative;margin-bottom:22px;padding-left:18px}
+    .tl-item .dot{position:absolute;left:-18px;top:6px;width:14px;height:14px;border-radius:50%;background:#0b1220;border:3px solid var(--accent)}
+    .tl-item h4{margin:0 0 6px}
+    .tl-item p{color:var(--muted);margin:0}
+
+    /* Skills */
+    .skills{display:grid;gap:12px}
+    .skill{display:flex;justify-content:space-between;align-items:center}
+    .bar{height:10px;background:var(--glass);border-radius:999px;overflow:hidden;flex:1;margin-left:12px}
+    .bar > span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#60a5fa);width:0}
+
+    /* Projects */
+    .projects-grid{display:grid;grid-template-columns:1fr;gap:12px}
+    .proj{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);transition:transform .28s ease, box-shadow .28s}
+    .proj:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(2,6,23,0.5)}
+    .proj .meta small{color:var(--muted)}
+
+    /* Contact */
+    .contact-form{display:grid;gap:12px}
+    .input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+    textarea{min-height:120px}
+
+    /* Responsive */
+    @media (max-width:980px){header.hero, main{grid-template-columns:1fr;}.container{padding:18px}}
+    @media (max-width:520px){.avatar .image{width:72px;height:72px;font-size:1.2rem}.intro h1{font-size:1.6rem}}
+
+    /* micro-interactions */
+    a.link{color:var(--accent);text-decoration:none}
+    .socials{display:flex;gap:10px}
+    .chip{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <header class="hero" aria-label="page header">
+      <div class="intro card" id="hero">
+        <h1>Ritesh Nagtilak</h1>
+        <p class="lead">Aspiring Python Developer - Python • Flask • SQL • Cloud Fundamentals</p>
+        <p>I'm a systems-oriented problem-solver who translates data and backend logic into user-centric applications. I focus on pragmatic, deployment-ready solutions that ship fast and scale later.</p>
+        <div class="cta-row" style="margin-top:16px">
+          <button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Projects</button>
+          <a class="secondary" href="#contact">Let's Connect</a>
+          <div style="flex:1"></div>
+          <div class="socials" aria-hidden>
+            <a class="chip link" href="https://github.com/ritesh-nagtilak" target="_blank">GitHub</a>
+            <a class="chip link" href="https://www.linkedin.com/in/ritesh-nagtilak" target="_blank">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+        <div class="avatar">
+          <div class="image">RN</div>
+          <div class="meta">
+            <strong>Ritesh Nagtilak</strong>
+            <small>Aspiring Python Developer</small>
+            <small>📍 Pune, Maharashtra</small>
+            <small>📞 +91-9405312502</small>
+            <small>✉ riteshnagtilak.sits.comp@gmail.com</small>
+          </div>
+        </div>
+        <div style="width:100%">
+          <h4 style="margin:8px 0 6px">Core Skills</h4>
+          <div class="skills">
+            <div class="skill"><span>Python</span><div class="bar" data-value="95"><span></span></div></div>
+            <div class="skill"><span>Flask</span><div class="bar" data-value="85"><span></span></div></div>
+            <div class="skill"><span>SQL / MySQL</span><div class="bar" data-value="88"><span></span></div></div>
+            <div class="skill"><span>Docker & Git</span><div class="bar" data-value="70"><span></span></div></div>
+          </div>
+        </div>
+      </aside>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <main>
+      <section aria-labelledby="about">
+        <h2 id="about">Narrative</h2>
+        <p style="color:var(--muted)">I convert product hypotheses into working prototypes. Recently, I built full-stack solutions with Flask and lightweight databases, shipping features such as role-based auth, order flows, and AI-assisted task automation. My workflow emphasizes clean APIs, testable modules, and container-friendly deployments.</p>
+
+        <hr style="opacity:.06;margin:16px 0">
+
+        <h3>Timeline</h3>
+        <div class="timeline" id="timeline">
+          <div class="tl-item">
+            <div class="dot"></div>
+            <h4>B.E. - Computer Engineering (2022–2026)</h4>
+            <p>Sinhgad Institute of Technology and Science, Pune - CGPA: 8.73/10</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="dot"></div>
+            <h4>Data Analytics Intern - KasNet Technologies (Jan–Feb 2025)</h4>
+            <p>Excel, SQL, Power BI, Azure. Built dashboards, cleaned datasets, earned AZ-900 certification.</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="dot"></div>
+            <h4>Projects & Deployments (2024–2025)</h4>
+            <p>Built AgriConnect, TaskPilot AI and a personal portfolio - deployed on Render. Focused on authentication, CRUD flows, and responsive UI.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h3>Quick Facts</h3>
+        <p class="lead" style="margin-top:6px;color:var(--muted)">Languages: English, Hindi, Marathi<br>DOB: 03 May 2004</p>
+        <h4 style="margin-top:12px">Certifications</h4>
+        <ul style="margin:6px 0 0;padding-left:18px;color:var(--muted)">
+          <li>Microsoft Azure Fundamentals (AZ-900) - Feb 2025</li>
+          <li>Artificial Intelligence Fundamentals - IBM - Dec 2024</li>
+          <li>Generative AI in Action - IBM - Dec 2024</li>
+          <li>Python Programming - Udemy - Jun 2025</li>
+        </ul>
+      </aside>
+    </main>
+
+    <section id="projects" class="card">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <article class="proj" tabindex="0">
+          <div style="flex:0 0 80px;height:60px;background:linear-gradient(90deg,#7dd3fc,#60a5fa);border-radius:10px;display:grid;place-items:center;font-weight:700">AC</div>
+          <div class="meta">
+            <strong>AgriConnect</strong>
+            <small>Online agriculture marketplace - Python, Flask, SQLite, Render</small>
+            <div style="margin-top:8px"><a class="link" href="https://ritesh-nagtilak-agriconnect.onrender.com" target="_blank">Live demo</a> · <a class="link" href="https://github.com/ritesh-nagtilak/agriconnect-sqlite" target="_blank">Code</a></div>
+          </div>
+        </article>
+
+        <article class="proj" tabindex="0">
+          <div style="flex:0 0 80px;height:60px;background:linear-gradient(90deg,#86efac,#34d399);border-radius:10px;display:grid;place-items:center;font-weight:700">TP</div>
+          <div class="meta">
+            <strong>TaskPilot — AI Assistant</strong>
+            <small>Task management app with AI chatbot - Flask, SQLite, Render</small>
+            <div style="margin-top:8px"><a class="link" href="https://ritesh-nagtilak-taskpilot-ai.onrender.com" target="_blank">Live demo</a> · <a class="link" href="https://github.com/ritesh-nagtilak/taskpilot-ai" target="_blank">Code</a></div>
+          </div>
+        </article>
+
+        <article class="proj" tabindex="0">
+          <div style="flex:0 0 80px;height:60px;background:linear-gradient(90deg,#fca5a5,#fb7185);border-radius:10px;display:grid;place-items:center;font-weight:700">PF</div>
+          <div class="meta">
+            <strong>Personal Portfolio (Flask)</strong>
+            <small>Responsive portfolio with Flask and Flask-Mail - deployed on Render</small>
+            <div style="margin-top:8px"><a class="link" href="https://ritesh-nagtilak-portfolio.onrender.com" target="_blank">Live demo</a> · <a class="link" href="https://github.com/ritesh-nagtilak/portfolio-flask" target="_blank">Code</a></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>Contact</h2>
+      <p class="lead" style="color:var(--muted)">If you'd like to collaborate or invite me to interview, send a concise brief and I'll respond with next steps.</p>
+      <form class="contact-form" action="mailto:riteshnagtilak.sits.comp@gmail.com" method="GET" enctype="text/plain">
+        <input class="input" name="subject" placeholder="Subject: quick note or role" />
+        <textarea name="body" placeholder="Paste a short brief, timeline, and your contact details"></textarea>
+        <div style="display:flex;gap:10px">
+          <button class="btn" type="submit">Email</button>
+          <a class="secondary" href="https://www.linkedin.com/in/ritesh-nagtilak" target="_blank">LinkedIn</a>
+        </div>
+      </form>
+    </section>
+
+    <footer style="text-align:center;color:var(--muted);padding:8px">Built with pragmatic intent • Lightweight, accessible, and deployment-ready</footer>
+  </div>
+
+  <script>
+    // GSAP initializations
+    gsap.registerPlugin(ScrollTrigger);
+
+    // animate bars to their data-value
+    document.querySelectorAll('.bar').forEach(bar=>{
+      const value = +bar.getAttribute('data-value') || 60;
+      gsap.to(bar.querySelector('span'),{width:value+'%',duration:1.2,delay:0.4,ease:'power3.out'});
+    });
+
+    // fade/slide sections on scroll
+    gsap.utils.toArray('section, header.card, .proj, .tl-item').forEach((el,i)=>{
+      gsap.from(el,{y:30,opacity:0,duration:0.9,delay:0.06*i,scrollTrigger:{trigger:el,start:'top 85%'}});
+    });
+
+    // subtle hover micro-interaction for project items
+    document.querySelectorAll('.proj').forEach(item=>{
+      item.addEventListener('mousemove',e=>{
+        const r = item.getBoundingClientRect();
+        const x = (e.clientX - r.left) - r.width/2;
+        const y = (e.clientY - r.top) - r.height/2;
+        gsap.to(item,{rotationY: x/60, rotationX: -y/60, transformOrigin:'center', duration:0.4});
+      });
+      item.addEventListener('mouseleave',()=>{gsap.to(item,{rotationY:0,rotationX:0,duration:0.6})});
+    });
+
+    // smooth anchor scroll (native fallback already used)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})});
+    });
+  </script>
+</body>
+</html>
